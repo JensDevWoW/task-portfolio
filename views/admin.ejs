@@ -1,0 +1,167 @@
+<%- include('partials/head', { title: 'Admin Panel' }) %>
+<%- include('partials/nav') %>
+
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <!-- Header -->
+    <div class="mb-8 animate-fade-in">
+      <h1 class="text-3xl font-bold">
+        <span class="bg-gradient-to-r from-rose-400 to-orange-400 bg-clip-text text-transparent">Admin Panel</span>
+      </h1>
+      <p class="text-gray-500 mt-1">Manage users and monitor platform activity.</p>
+    </div>
+
+    <!-- Platform Stats -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="stat-card animate-slide-in" style="animation-delay: 0.05s; opacity: 0">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-2xl font-bold"><%= stats.totalUsers %></p>
+            <p class="text-xs text-gray-500 uppercase tracking-wider">Users</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card animate-slide-in" style="animation-delay: 0.1s; opacity: 0">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-2xl font-bold"><%= stats.totalTasks %></p>
+            <p class="text-xs text-gray-500 uppercase tracking-wider">Total Tasks</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card animate-slide-in" style="animation-delay: 0.15s; opacity: 0">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-2xl font-bold"><%= stats.completedTasks %></p>
+            <p class="text-xs text-gray-500 uppercase tracking-wider">Completed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="glass rounded-2xl overflow-hidden animate-slide-in" style="animation-delay: 0.2s; opacity: 0">
+      <div class="px-6 py-4 border-b border-white/5">
+        <h2 class="text-lg font-semibold">All Users</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="text-left text-xs text-gray-500 uppercase tracking-wider border-b border-white/5">
+              <th class="px-6 py-4">User</th>
+              <th class="px-6 py-4">Email</th>
+              <th class="px-6 py-4">Role</th>
+              <th class="px-6 py-4">Tasks</th>
+              <th class="px-6 py-4">Joined</th>
+              <th class="px-6 py-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <% users.forEach(user => { %>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-sm font-bold shrink-0">
+                      <%= user.username.charAt(0).toUpperCase() %>
+                    </div>
+                    <span class="font-medium"><%= user.username %></span>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-400"><%= user.email %></td>
+                <td class="px-6 py-4">
+                  <span class="px-2 py-0.5 rounded text-xs font-medium <%= user.role === 'admin' ? 'bg-rose-500/20 text-rose-400' : 'bg-gray-500/20 text-gray-400' %>">
+                    <%= user.role %>
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-400"><%= user._count.tasks %></td>
+                <td class="px-6 py-4 text-sm text-gray-500"><%= new Date(user.createdAt).toLocaleDateString() %></td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <button onclick="openModal('editUser<%= user.id %>')" class="btn-ghost text-xs">Edit</button>
+                    <button onclick="openModal('resetPw<%= user.id %>')" class="btn-ghost text-xs">Reset PW</button>
+                    <% if (user.id !== currentUser.id) { %>
+                      <form action="/admin/users/<%= user.id %>/delete" method="POST" class="inline" onsubmit="return confirm('Delete this user and all their tasks?')">
+                        <button type="submit" class="btn-danger text-xs">Delete</button>
+                      </form>
+                    <% } %>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Edit User Modal -->
+              <div id="editUser<%= user.id %>" class="modal-overlay">
+                <div class="glass rounded-3xl p-8 w-full max-w-md mx-4 shadow-2xl animate-scale-in">
+                  <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold">Edit User</h2>
+                    <button onclick="closeModal('editUser<%= user.id %>')" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 text-gray-400 hover:text-white transition-colors">
+                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <form action="/admin/users/<%= user.id %>/update" method="POST" class="space-y-4">
+                    <div>
+                      <label class="block text-sm font-medium text-gray-400 mb-2">Username</label>
+                      <input type="text" name="username" value="<%= user.username %>" required class="input-field">
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                      <input type="email" name="email" value="<%= user.email %>" required class="input-field">
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-400 mb-2">Role</label>
+                      <select name="role" class="input-field">
+                        <option value="user" <%= user.role === 'user' ? 'selected' : '' %>>User</option>
+                        <option value="admin" <%= user.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                      </select>
+                    </div>
+                    <button type="submit" class="btn-primary w-full text-center">Save Changes</button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Reset Password Modal -->
+              <div id="resetPw<%= user.id %>" class="modal-overlay">
+                <div class="glass rounded-3xl p-8 w-full max-w-md mx-4 shadow-2xl animate-scale-in">
+                  <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold">Reset Password</h2>
+                    <button onclick="closeModal('resetPw<%= user.id %>')" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 text-gray-400 hover:text-white transition-colors">
+                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <form action="/admin/users/<%= user.id %>/reset-password" method="POST" class="space-y-4">
+                    <p class="text-sm text-gray-400">Set a new password for <strong><%= user.username %></strong></p>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-400 mb-2">New Password</label>
+                      <input type="password" name="newPassword" required minlength="6" class="input-field" placeholder="At least 6 characters">
+                    </div>
+                    <button type="submit" class="btn-primary w-full text-center">Reset Password</button>
+                  </form>
+                </div>
+              </div>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+<%- include('partials/foot') %>

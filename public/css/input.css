@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  body {
+    @apply bg-gray-950 text-white font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-indigo-500/30;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-hover {
+    @apply hover:bg-white/10 hover:border-white/20 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl
+           transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/25
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg
+           transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 bg-red-600/20 hover:bg-red-600/40 text-red-400 hover:text-red-300
+           rounded-lg transition-all duration-200 border border-red-500/20;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white
+           placeholder-gray-500 focus:outline-none focus:border-indigo-500/50
+           focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300;
+  }
+
+  .task-tile {
+    @apply relative overflow-hidden rounded-2xl p-5 transition-all duration-500
+           hover:scale-[1.02] hover:shadow-2xl;
+  }
+
+  .task-tile::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none z-0;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.06), transparent 40%);
+  }
+
+  .task-tile:hover::before {
+    @apply opacity-100;
+  }
+
+  .task-tile > * {
+    @apply relative z-10;
+  }
+
+  .stat-card {
+    @apply glass rounded-2xl p-6 relative overflow-hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    @apply absolute -top-12 -right-12 w-24 h-24 rounded-full opacity-20;
+  }
+
+  .nav-link {
+    @apply relative px-4 py-2 text-gray-400 hover:text-white transition-colors duration-200
+           after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2
+           after:w-0 after:h-0.5 after:bg-indigo-500 after:transition-all after:duration-300
+           hover:after:w-full;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center
+           opacity-0 pointer-events-none transition-opacity duration-300;
+  }
+
+  .modal-overlay.active {
+    @apply opacity-100 pointer-events-auto;
+  }
+
+  .priority-low { @apply border-l-4 border-l-emerald-500; }
+  .priority-medium { @apply border-l-4 border-l-amber-500; }
+  .priority-high { @apply border-l-4 border-l-rose-500; }
+  .priority-urgent { @apply border-l-4 border-l-red-600; }
+}
+
+/* Staggered animations for task tiles */
+.task-tile:nth-child(1) { animation-delay: 0.05s; }
+.task-tile:nth-child(2) { animation-delay: 0.1s; }
+.task-tile:nth-child(3) { animation-delay: 0.15s; }
+.task-tile:nth-child(4) { animation-delay: 0.2s; }
+.task-tile:nth-child(5) { animation-delay: 0.25s; }
+.task-tile:nth-child(6) { animation-delay: 0.3s; }
+.task-tile:nth-child(7) { animation-delay: 0.35s; }
+.task-tile:nth-child(8) { animation-delay: 0.4s; }
+.task-tile:nth-child(9) { animation-delay: 0.45s; }
+.task-tile:nth-child(10) { animation-delay: 0.5s; }

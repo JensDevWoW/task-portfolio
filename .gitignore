@@ -1,0 +1,7 @@
+node_modules/
+prisma/dev.db
+prisma/dev.db-journal
+.env
+public/css/styles.css
+.DS_Store
+.claude/

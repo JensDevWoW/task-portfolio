@@ -1,0 +1,280 @@
+<%- include('partials/head', { title: 'Welcome' }) %>
+<%- include('partials/nav') %>
+
+  <main class="relative overflow-hidden">
+    <!-- Background effects -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl animate-float"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-float" style="animation-delay: -3s"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="relative max-w-7xl mx-auto px-6 pt-24 pb-32">
+      <div class="text-center space-y-8 animate-fade-in">
+        <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full text-sm text-indigo-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Now in Beta
+        </div>
+
+        <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black leading-[1.05]">
+          <span class="bg-gradient-to-r from-white via-gray-100 to-gray-400 bg-clip-text text-transparent">
+            Your Tasks,
+          </span>
+          <br>
+          <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            Beautifully Organized
+          </span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          A sleek task management system that makes staying productive feel effortless.
+          Track, complete, and celebrate your progress with style.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <a href="/auth/register" class="btn-primary text-lg !px-8 !py-4 animate-pulse-glow">
+            Get Started Free
+            <svg class="w-5 h-5 inline-block ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+          <a href="/auth/login" class="btn-ghost text-lg !px-8 !py-4">
+            Sign In
+          </a>
+        </div>
+
+        <!-- Trusted by line -->
+        <p class="text-xs text-gray-600 pt-2">Free forever. No credit card required.</p>
+      </div>
+
+      <!-- Floating dashboard mockup -->
+      <div class="mt-20 max-w-4xl mx-auto animate-slide-in" style="animation-delay: 0.2s; opacity: 0">
+        <div class="glass rounded-3xl p-1.5 shadow-2xl shadow-indigo-500/10">
+          <div class="bg-gray-900/80 rounded-[20px] p-6 space-y-4">
+            <!-- Fake browser bar -->
+            <div class="flex items-center gap-2 pb-4 border-b border-white/5">
+              <div class="flex gap-1.5">
+                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+              </div>
+              <div class="flex-1 flex justify-center">
+                <div class="px-4 py-1.5 bg-white/5 rounded-lg text-xs text-gray-500 flex items-center gap-2">
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  taskflow.io/dashboard
+                </div>
+              </div>
+            </div>
+            <!-- Fake task tiles -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-white/5 rounded-xl p-4 border-l-4 border-l-indigo-500">
+                <div class="h-3 w-3/4 bg-white/20 rounded mb-2"></div>
+                <div class="h-2 w-full bg-white/10 rounded mb-1"></div>
+                <div class="h-2 w-2/3 bg-white/10 rounded"></div>
+                <div class="flex gap-2 mt-3">
+                  <div class="h-4 w-10 bg-indigo-500/30 rounded text-[8px] text-indigo-300 flex items-center justify-center">high</div>
+                  <div class="h-4 w-14 bg-amber-500/30 rounded text-[8px] text-amber-300 flex items-center justify-center">pending</div>
+                </div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-4 border-l-4 border-l-emerald-500">
+                <div class="h-3 w-2/3 bg-white/20 rounded mb-2"></div>
+                <div class="h-2 w-full bg-white/10 rounded mb-1"></div>
+                <div class="h-2 w-1/2 bg-white/10 rounded"></div>
+                <div class="flex gap-2 mt-3">
+                  <div class="h-4 w-8 bg-emerald-500/30 rounded text-[8px] text-emerald-300 flex items-center justify-center">low</div>
+                  <div class="h-4 w-12 bg-emerald-500/30 rounded text-[8px] text-emerald-300 flex items-center justify-center">done</div>
+                </div>
+              </div>
+              <div class="bg-white/5 rounded-xl p-4 border-l-4 border-l-purple-500">
+                <div class="h-3 w-5/6 bg-white/20 rounded mb-2"></div>
+                <div class="h-2 w-full bg-white/10 rounded mb-1"></div>
+                <div class="h-2 w-3/4 bg-white/10 rounded"></div>
+                <div class="flex gap-2 mt-3">
+                  <div class="h-4 w-12 bg-rose-500/30 rounded text-[8px] text-rose-300 flex items-center justify-center">urgent</div>
+                  <div class="h-4 w-16 bg-blue-500/30 rounded text-[8px] text-blue-300 flex items-center justify-center">in progress</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ FEATURES GRID ═══════════════ -->
+    <section class="relative max-w-7xl mx-auto px-6 py-24">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+          Everything you need to
+          <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">stay on track</span>
+        </h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Packed with thoughtful features that make task management a breeze.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass glass-hover rounded-2xl p-8 space-y-4 animate-slide-in" style="animation-delay: 0.05s; opacity: 0">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/20 to-indigo-600/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold">Quick Task Creation</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Add tasks in seconds with titles, descriptions, priorities, and custom colors. Press <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-xs">N</kbd> to quick-add.</p>
+        </div>
+
+        <div class="glass glass-hover rounded-2xl p-8 space-y-4 animate-slide-in" style="animation-delay: 0.1s; opacity: 0">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-600/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold">Animated Tiles</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Tasks slide in and out with buttery-smooth animations. Completing tasks feels genuinely satisfying.</p>
+        </div>
+
+        <div class="glass glass-hover rounded-2xl p-8 space-y-4 animate-slide-in" style="animation-delay: 0.15s; opacity: 0">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/20 to-pink-600/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold">Priority Levels</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Color-coded priorities from low to urgent help you focus on what matters most right now.</p>
+        </div>
+
+        <div class="glass glass-hover rounded-2xl p-8 space-y-4 animate-slide-in" style="animation-delay: 0.2s; opacity: 0">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold">Live Dashboard</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Real-time stats and a progress ring show your completion rate at a glance. Watch it fill up.</p>
+        </div>
+
+        <div class="glass glass-hover rounded-2xl p-8 space-y-4 animate-slide-in" style="animation-delay: 0.25s; opacity: 0">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold">Search & Filter</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Instantly find tasks with search. Filter by status or sort by date to keep your workflow tight.</p>
+        </div>
+
+        <div class="glass glass-hover rounded-2xl p-8 space-y-4 animate-slide-in" style="animation-delay: 0.3s; opacity: 0">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/20 to-rose-600/20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold">Secure Accounts</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Industry-standard bcrypt hashing and session-based auth keep your data safe and private.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+    <section class="relative max-w-7xl mx-auto px-6 py-24">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+          Get productive in
+          <span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">three steps</span>
+        </h2>
+        <p class="text-gray-500 max-w-xl mx-auto">No setup, no complexity. Just sign up and start checking things off.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+        <div class="text-center space-y-4 animate-slide-in" style="animation-delay: 0.1s; opacity: 0">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-2xl font-black shadow-lg shadow-indigo-500/25">
+            1
+          </div>
+          <div class="w-px h-8 mx-auto bg-gradient-to-b from-indigo-500/50 to-transparent hidden md:block"></div>
+          <h3 class="text-xl font-bold">Create Account</h3>
+          <p class="text-sm text-gray-500">Sign up in seconds with just your email. No credit card, no BS.</p>
+        </div>
+
+        <div class="text-center space-y-4 animate-slide-in" style="animation-delay: 0.2s; opacity: 0">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-2xl font-black shadow-lg shadow-purple-500/25">
+            2
+          </div>
+          <div class="w-px h-8 mx-auto bg-gradient-to-b from-purple-500/50 to-transparent hidden md:block"></div>
+          <h3 class="text-xl font-bold">Add Your Tasks</h3>
+          <p class="text-sm text-gray-500">Create tasks with priorities, colors, and descriptions. Make it yours.</p>
+        </div>
+
+        <div class="text-center space-y-4 animate-slide-in" style="animation-delay: 0.3s; opacity: 0">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-pink-600 to-rose-600 flex items-center justify-center text-2xl font-black shadow-lg shadow-pink-500/25">
+            3
+          </div>
+          <div class="w-px h-8 mx-auto bg-gradient-to-b from-pink-500/50 to-transparent hidden md:block"></div>
+          <h3 class="text-xl font-bold">Crush Your Goals</h3>
+          <p class="text-sm text-gray-500">Check tasks off and watch your progress ring fill up. Dopamine included.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ STATS BANNER ═══════════════ -->
+    <section class="relative py-20 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-indigo-600/10 via-purple-600/10 to-pink-600/10"></div>
+      <div class="relative max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div class="space-y-2 animate-slide-in" style="animation-delay: 0.05s; opacity: 0">
+            <p class="text-4xl font-black bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">100%</p>
+            <p class="text-sm text-gray-500">Free to Use</p>
+          </div>
+          <div class="space-y-2 animate-slide-in" style="animation-delay: 0.1s; opacity: 0">
+            <p class="text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">&lt;1s</p>
+            <p class="text-sm text-gray-500">Task Creation</p>
+          </div>
+          <div class="space-y-2 animate-slide-in" style="animation-delay: 0.15s; opacity: 0">
+            <p class="text-4xl font-black bg-gradient-to-r from-pink-400 to-rose-400 bg-clip-text text-transparent">4</p>
+            <p class="text-sm text-gray-500">Priority Levels</p>
+          </div>
+          <div class="space-y-2 animate-slide-in" style="animation-delay: 0.2s; opacity: 0">
+            <p class="text-4xl font-black bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">24/7</p>
+            <p class="text-sm text-gray-500">Always Available</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ FINAL CTA ═══════════════ -->
+    <section class="relative max-w-7xl mx-auto px-6 py-24">
+      <div class="glass rounded-3xl p-12 sm:p-16 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-64 h-64 bg-indigo-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-purple-600/20 rounded-full blur-3xl"></div>
+        <div class="relative space-y-6">
+          <h2 class="text-3xl sm:text-5xl font-black">
+            Ready to get
+            <span class="bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">organized</span>?
+          </h2>
+          <p class="text-gray-400 max-w-md mx-auto">Join TaskFlow and turn your chaos into completed tasks. It only takes 30 seconds.</p>
+          <div class="pt-4">
+            <a href="/auth/register" class="btn-primary text-lg !px-10 !py-4 animate-pulse-glow">
+              Create Your Free Account
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-10">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+              </svg>
+            </div>
+            <span class="text-sm font-semibold text-gray-400">TaskFlow</span>
+          </div>
+          <p class="text-sm text-gray-600">&copy; 2026 TaskFlow. Built with care.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+<%- include('partials/foot') %>

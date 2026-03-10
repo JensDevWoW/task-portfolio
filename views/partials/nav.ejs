@@ -1,0 +1,49 @@
+  <nav class="glass border-b border-white/5 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-shadow duration-300">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+            TaskFlow
+          </span>
+        </a>
+
+        <!-- Nav Links -->
+        <% if (currentUser) { %>
+          <div class="flex items-center gap-2">
+            <a href="/dashboard" class="nav-link text-sm font-medium">Dashboard</a>
+            <% if (currentUser.role === 'admin') { %>
+              <a href="/admin" class="nav-link text-sm font-medium">Admin</a>
+            <% } %>
+            <div class="w-px h-6 bg-white/10 mx-2"></div>
+            <div class="flex items-center gap-3">
+              <div class="text-right hidden sm:block">
+                <p class="text-sm font-medium text-gray-200"><%= currentUser.username %></p>
+                <p class="text-xs text-gray-500"><%= currentUser.role %></p>
+              </div>
+              <a href="/profile" class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-sm font-bold hover:shadow-lg hover:shadow-indigo-500/25 transition-shadow" title="Profile">
+                <%= currentUser.username.charAt(0).toUpperCase() %>
+              </a>
+              <form action="/auth/logout" method="POST">
+                <button type="submit" class="btn-ghost text-sm">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        <% } else { %>
+          <div class="flex items-center gap-3">
+            <a href="/auth/login" class="btn-ghost text-sm font-medium">Sign In</a>
+            <a href="/auth/register" class="btn-primary text-sm !py-2 !px-5">Get Started</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </nav>

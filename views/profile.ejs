@@ -1,0 +1,145 @@
+<%- include('partials/head', { title: 'Profile' }) %>
+<%- include('partials/nav') %>
+
+  <main class="max-w-4xl mx-auto px-6 py-8">
+    <div class="mb-8 animate-fade-in">
+      <h1 class="text-3xl font-bold">
+        <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Settings</span>
+      </h1>
+      <p class="text-gray-500 mt-1">Manage your account and preferences.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Profile card -->
+      <div class="lg:col-span-1">
+        <div class="glass rounded-2xl p-8 text-center space-y-4 animate-slide-in" style="animation-delay: 0.05s; opacity: 0">
+          <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-3xl font-black shadow-lg shadow-indigo-500/25">
+            <%= user.username.charAt(0).toUpperCase() %>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold"><%= user.username %></h2>
+            <p class="text-sm text-gray-500"><%= user.email %></p>
+            <span class="inline-block mt-2 px-3 py-0.5 rounded-full text-xs font-medium <%= user.role === 'admin' ? 'bg-rose-500/20 text-rose-400' : 'bg-indigo-500/20 text-indigo-400' %>">
+              <%= user.role %>
+            </span>
+          </div>
+
+          <!-- Mini stats -->
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/5">
+            <div class="text-center">
+              <p class="text-2xl font-bold"><%= taskStats.total %></p>
+              <p class="text-xs text-gray-500">Tasks</p>
+            </div>
+            <div class="text-center">
+              <p class="text-2xl font-bold"><%= taskStats.completed %></p>
+              <p class="text-xs text-gray-500">Done</p>
+            </div>
+          </div>
+
+          <!-- Completion ring -->
+          <% const pct = taskStats.total > 0 ? Math.round((taskStats.completed / taskStats.total) * 100) : 0; %>
+          <div class="pt-2">
+            <div class="relative w-24 h-24 mx-auto">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 36 36">
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                      fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"/>
+                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                      fill="none" stroke="url(#gradient)" stroke-width="3"
+                      stroke-dasharray="<%= pct %>, 100"
+                      stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="gradient">
+                    <stop offset="0%" stop-color="#6366f1"/>
+                    <stop offset="100%" stop-color="#a855f7"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="text-lg font-bold"><%= pct %>%</span>
+              </div>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">Completion Rate</p>
+          </div>
+
+          <p class="text-xs text-gray-600 pt-2">Member since <%= new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></p>
+        </div>
+      </div>
+
+      <!-- Settings forms -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Update profile -->
+        <div class="glass rounded-2xl p-8 animate-slide-in" style="animation-delay: 0.1s; opacity: 0">
+          <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
+            <svg class="w-5 h-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            Profile Information
+          </h3>
+          <form action="/profile/update" method="POST" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-400 mb-2">Username</label>
+                <input type="text" name="username" value="<%= user.username %>" required minlength="3" maxlength="20" class="input-field">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                <input type="email" name="email" value="<%= user.email %>" required class="input-field">
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary">Save Changes</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Change password -->
+        <div class="glass rounded-2xl p-8 animate-slide-in" style="animation-delay: 0.15s; opacity: 0">
+          <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
+            <svg class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            Change Password
+          </h3>
+          <form action="/profile/change-password" method="POST" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-400 mb-2">Current Password</label>
+              <input type="password" name="currentPassword" required class="input-field" placeholder="••••••••">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-400 mb-2">New Password</label>
+                <input type="password" name="newPassword" required minlength="6" class="input-field" placeholder="At least 6 characters">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-400 mb-2">Confirm New</label>
+                <input type="password" name="confirmNewPassword" required minlength="6" class="input-field" placeholder="••••••••">
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary">Update Password</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Danger zone -->
+        <div class="glass rounded-2xl p-8 border border-red-500/10 animate-slide-in" style="animation-delay: 0.2s; opacity: 0">
+          <h3 class="text-lg font-semibold mb-2 flex items-center gap-2 text-red-400">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            Danger Zone
+          </h3>
+          <p class="text-sm text-gray-500 mb-4">Permanently delete your account and all tasks. This cannot be undone.</p>
+          <form action="/profile/delete-account" method="POST" class="flex items-end gap-4" onsubmit="return confirm('Are you absolutely sure? This will permanently delete your account and all tasks.')">
+            <div class="flex-1">
+              <label class="block text-sm font-medium text-gray-400 mb-2">Type <strong class="text-red-400">DELETE</strong> to confirm</label>
+              <input type="text" name="confirmDelete" required class="input-field !border-red-500/20 focus:!border-red-500/50 focus:!ring-red-500/20" placeholder="DELETE">
+            </div>
+            <button type="submit" class="btn-danger whitespace-nowrap">Delete Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<%- include('partials/foot') %>

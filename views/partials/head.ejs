@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' | TaskFlow' : 'TaskFlow' %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body class="min-h-screen">
+  <!-- Flash Messages -->
+  <% if (success && success.length > 0) { %>
+    <% success.forEach(msg => { %>
+      <div class="flash-message fixed top-4 right-4 z-[100] animate-slide-in">
+        <div class="glass rounded-xl px-6 py-4 border-l-4 border-l-emerald-500 shadow-2xl">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span class="text-sm text-gray-200"><%= msg %></span>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+  <% if (error && error.length > 0) { %>
+    <% error.forEach(msg => { %>
+      <div class="flash-message fixed top-4 right-4 z-[100] animate-slide-in">
+        <div class="glass rounded-xl px-6 py-4 border-l-4 border-l-rose-500 shadow-2xl">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <span class="text-sm text-gray-200"><%= msg %></span>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
